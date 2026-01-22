@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KpopShop — Aesthetic K-Pop Store (Complete)</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --soft-pink:#FCE7F3;
+      --baby-pink:#FFD6E8;
+      --dusty-rose:#D8A6B1;
+      --lavender:#E6E0FF;
+      --accent:#FF9DC7;
+      --accent-2:#E6D0FF;
+      --rose:#D46F97;
+      --muted:#6b5565;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(800px 300px at 10% 8%, rgba(255,230,245,0.6), transparent 6%),
+                  radial-gradient(700px 260px at 92% 86%, rgba(230,220,255,0.55), transparent 6%),
+                  var(--soft-pink);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+
+    /* ---------- sparkle background ---------- */
+    .sparkles{ pointer-events:none; position:fixed; inset:0; z-index:0; overflow:hidden; }
+    .sparkle{ position:absolute; width:6px; height:6px; border-radius:50%; background: linear-gradient(90deg,#fff,#ffd6ef); opacity:.9; filter:blur(.3px); animation: floatUp linear infinite; }
+    @keyframes floatUp { from{ transform:translateY(0) scale(.8) } to { transform:translateY(-140vh) scale(1.4); opacity:0 } }
+
+    /* ---------- custom heart cursor ---------- */
+    body { cursor: none; }
+    .cursor { position:fixed; left:0; top:0; width:24px; height:24px; z-index:9999; pointer-events:none; transform:translate(-50%,-50%); transition:transform .08s linear; display:flex; align-items:center; justify-content:center; }
+    .cursor .heart { width:18px; height:18px; background:linear-gradient(180deg,#ff8bb8,#ffbcd7); -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox=\"0 0 32 29\"><path fill=\"white\" d=\"M23.6 0c-2.7 0-4.9 1.9-5.6 4.5C16.3 1.9 14.1 0 11.4 0 5.1 0 .5 4.8 .5 10.8  .5 18.7 9.8 25.2 16 29c6.2-3.8 15.5-10.3 15.5-18.2C31.5 4.8 26.9 0 20.6 0z\"/></svg>') center/contain no-repeat; mask: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 29\"><path fill=\"white\" d=\"M23.6 0c-2.7 0-4.9 1.9-5.6 4.5C16.3 1.9 14.1 0 11.4 0 5.1 0 .5 4.8 .5 10.8  .5 18.7 9.8 25.2 16 29c6.2-3.8 15.5-10.3 15.5-18.2C31.5 4.8 26.9 0 20.6 0z\"/></svg>') center/contain no-repeat; display:inline-block; }
+
+    /* enlarge on interactive hover */
+    .cursor.big { transform:translate(-50%,-50%) scale(1.6); }
+
+    /* ---------- header ---------- */
+    header{ position:sticky; top:0; z-index:60; backdrop-filter: blur(6px); background:rgba(255,255,255,0.8); border-bottom:1px solid rgba(255,183,213,0.12); }
+    .nav{ max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand{ font-family:'Playfair Display',serif; font-size:22px; color:var(--rose); font-weight:700; }
+    .nav-links{ display:flex; gap:12px; align-items:center; }
+    .nav-links a{ padding:8px 12px; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:600; }
+    .nav-actions{ display:flex; gap:8px; align-items:center; }
+
+    .search-input{ padding:8px 12px; border-radius:999px; border:1px solid rgba(255,183,213,0.3); min-width:180px; }
+
+    .icon-btn{ background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:10px; cursor:pointer; color:var(--rose); }
+
+    /* ---------- hero ---------- */
+    .hero{ max-width:1200px; margin:18px auto; padding:32px; border-radius:16px; background:linear-gradient(135deg,#ffd6e8,#e7ddff); display:grid; grid-template-columns:1fr 380px; gap:20px; align-items:center; box-shadow:0 18px 40px rgba(0,0,0,0.06); position:relative; z-index:2; }
+    .hero h1{ font-family:'Playfair Display'; font-size:34px; margin:0; color:#a24278; }
+    .hero p{ margin:8px 0; color:var(--muted); }
+    .cta{ margin-top:12px; display:flex; gap:12px; align-items:center; }
+    .btn-primary{ background:var(--accent); color:white; padding:10px 18px; border-radius:999px; border:0; font-weight:800; cursor:pointer; }
+    .btn-ghost{ background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 12px; border-radius:12px; cursor:pointer; }
+
+    .hero-image{ width:380px; height:320px; border-radius:16px; overflow:hidden; box-shadow:0 22px 46px rgba(0,0,0,0.08) }
+    .hero-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* ---------- categories ---------- */
+    .container{ max-width:1200px; margin:20px auto; padding:0 20px; position:relative; z-index:2; }
+    .section-title{ text-align:center; font-family:'Playfair Display'; color:#b24278; font-size:20px; margin-bottom:12px; }
+    .category-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; }
+    .category-card{ background:var(--card); padding:18px; border-radius:14px; text-align:center; border:1px solid rgba(255,183,213,0.12); box-shadow:0 8px 20px rgba(0,0,0,0.04); cursor:pointer; transition:transform .18s; }
+    .category-card:hover{ transform:translateY(-8px); background:linear-gradient(90deg,var(--baby-pink),var(--lavender)); }
+
+    /* ---------- promo ---------- */
+    .promo{ margin:18px auto; max-width:1200px; padding:12px 20px; border-radius:12px; background:linear-gradient(90deg,#fff3fb,#fff7ff); border:1px solid rgba(255,183,213,0.12); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+
+    /* ---------- shop toolbar & grid ---------- */
+    .toolbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:18px; }
+    .filters{ display:flex; gap:8px; align-items:center; }
+    .filter-select{ padding:8px 10px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background:var(--card); }
+
+    .product-grid{ margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+    .product-card{ background:var(--card); border-radius:14px; overflow:hidden; border:1px solid rgba(255,183,213,0.08); box-shadow:0 12px 28px rgba(0,0,0,0.04); transition:transform .18s; position:relative; }
+    .product-card:hover{ transform:translateY(-8px); }
+    .product-media{ height:220px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#fff6fb,#fff); }
+    .product-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .product-body{ padding:12px; }
+    .badge{ display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,224,239,0.9); color:#b24278; font-weight:700; font-size:12px; }
+    .product-title{ margin:8px 0 4px; font-weight:800; color:#8d2f61; min-height:44px }
+    .product-meta{ color:var(--muted); font-size:13px }
+    .price{ margin-top:8px; font-weight:800; color:#a14270 }
+    .rating{ color:#f6b32d; margin-top:6px }
+    .actions{ margin-top:12px; display:flex; gap:8px; align-items:center }
+    .add-btn{ flex:1; background:linear-gradient(90deg,var(--accent),#ff82bb); color:white; border:0; padding:10px; border-radius:10px; font-weight:800; cursor:pointer; }
+    .wish-btn{ width:44px; border-radius:8px; border:1px solid rgba(255,183,213,0.12); background:transparent; cursor:pointer; font-size:18px; color:var(--rose); }
+
+    .quick-view{ position:absolute; left:12px; top:12px; background:rgba(255,255,255,0.9); padding:8px; border-radius:10px; border:0; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+
+    /* holographic shimmer overlay on hover */
+    .product-card::before{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(45deg,#ffd7ef00,#e7d9ff00); transition:opacity .25s; opacity:0 }
+    .product-card:hover::before{ opacity:1; background:linear-gradient(45deg,#ffd7ef33,#e7d9ff22,#ffe1f166); mix-blend-mode:overlay }
+
+    /* ---------- modal ---------- */
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; z-index:200; }
+    .modal{ width:95%; max-width:1000px; background:var(--card); border-radius:12px; overflow:hidden; display:grid; grid-template-columns:1fr 420px; box-shadow:0 28px 80px rgba(0,0,0,0.35) }
+    .gallery{ padding:14px; background:linear-gradient(180deg,#fff8fb,#fff) }
+    .gallery img{ width:100%; height:420px; object-fit:cover; border-radius:8px }
+    .thumbs{ margin-top:10px; display:flex; gap:8px; }
+    .thumbs img{ width:72px; height:72px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid transparent }
+    .thumbs img.active{ border-color:var(--accent) }
+    .details{ padding:18px }
+    .variant{ display:inline-block; padding:8px 12px; border-radius:999px; border:1px solid rgba(0,0,0,0.06); cursor:pointer; margin-right:8px }
+    .variant.active{ background:var(--accent); color:white; border:0 }
+
+    /* ---------- cart drawer ---------- */
+    .cart-bubble{ position:fixed; right:20px; bottom:20px; width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#ff82bb); color:white; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 12px 36px rgba(0,0,0,0.2); z-index:190; }
+    .cart-bubble .count{ position:absolute; top:-8px; right:-8px; width:22px; height:22px; border-radius:50%; background:white; color:var(--rose); display:flex; align-items:center; justify-content:center; font-weight:800; border:2px solid rgba(255,255,255,0.4) }
+
+    .cart-drawer{ position:fixed; right:0; top:0; height:100vh; width:360px; background:var(--card); box-shadow:-26px 0 60px rgba(0,0,0,0.12); transform:translateX(110%); transition:transform .25s; z-index:190; padding:18px; display:flex; flex-direction:column; }
+    .cart-drawer.open{ transform:translateX(0) }
+    .cart-item{ display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px dashed rgba(0,0,0,0.04) }
+    .cart-item img{ width:64px; height:64px; object-fit:cover; border-radius:8px }
+    .cart-footer{ margin-top:auto }
+
+    /* ---------- floating socials ---------- */
+    .social-fixed{ position:fixed; left:18px; bottom:18px; display:flex; flex-direction:column; gap:10px; z-index:190 }
+    .social-fixed a{ width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ffe3f3,#e9deff); color:#8d2f61; text-decoration:none; box-shadow:0 10px 24px rgba(0,0,0,0.08) }
+
+    /* ---------- footer ---------- */
+    footer{ margin-top:36px; padding:28px; text-align:center; color:var(--rose); background:linear-gradient(180deg,#fff,#fff8fb) }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns:1fr; padding:20px }
+      .hero-image{ width:100%; height:260px }
+      .modal{ grid-template-columns:1fr; }
+      .gallery img{ height:300px }
+      .product-media{ height:180px }
+      .cart-drawer{ width:100% }
+      .nav-links{ display:none }
+      .search-input{ min-width:120px }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- sparkle layer -->
+  <div class="sparkles" id="sparkles"></div>
+
+  <!-- custom cursor -->
+  <div class="cursor" id="cursor"><span class="heart"></span></div>
+
+  <!-- header -->
+  <header>
+    <div class="nav">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="brand">KpopShop</div>
+        <nav class="nav-links" aria-label="Main nav">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <input id="globalSearch" class="search-input" placeholder="Cari album, photocard, lightstick..." />
+        <button class="icon-btn" id="searchBtn" title="Search"><i class="fa fa-search"></i></button>
+        <button class="icon-btn" id="userBtn" title="Account"><i class="fa fa-user"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div>
+      <h1>✨ Temukan Koleksi K-Pop Impianmu!</h1>
+      <p class="muted">Album comeback terbaru, merch resmi, photocard bias — curated dengan aesthetic girly, pastel, dan holographic vibes.</p>
+
+      <div class="cta">
+        <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">💗 Belanja Sekarang</button>
+        <button class="btn-ghost" onclick="document.getElementById('promo').scrollIntoView({behavior:'smooth'})">Lihat Promo</button>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <div style="padding:8px 12px;border-radius:999px;background:rgba(255,224,239,0.9);color:#b24278;font-weight:700">COMEBACK SALE 20%</div>
+        <div style="padding:8px 12px;border-radius:999px;background:rgba(230,215,255,0.9);color:#5d3b7a;font-weight:700">Bonus photocard random</div>
+      </div>
+    </div>
+
+    <div class="hero-image" aria-hidden="true">
+      <img src="https://th.bing.com/th/id/OIP.QX8g6E7yJDgBRUQAL00q3AHaJ3?w=132&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" alt="hero">
+    </div>
+  </section>
+
+  <!-- categories -->
+  <div class="container" id="categories">
+    <h3 class="section-title">Kategori Utama</h3>
+    <div class="category-grid" id="categoryGrid">
+      <div class="category-card" data-filter="Album">💿<div style="margin-top:8px;font-weight:700">Album</div><div class="muted" style="font-size:12px">Regular / Limited</div></div>
+      <div class="category-card" data-filter="Photocard">📸<div style="margin-top:8px;font-weight:700">Photocard</div><div class="muted" style="font-size:12px">Random / Bias</div></div>
+      <div class="category-card" data-filter="Lightstick">✨<div style="margin-top:8px;font-weight:700">Lightstick</div><div class="muted" style="font-size:12px">Official</div></div>
+      <div class="category-card" data-filter="Merch">👚<div style="margin-top:8px;font-weight:700">Merch</div><div class="muted" style="font-size:12px">Hoodie / Tee / Keychain</div></div>
+      <div class="category-card" data-filter="Bundle">🎀<div style="margin-top:8px;font-weight:700">Bundle</div><div class="muted" style="font-size:12px">Set Collectors</div></div>
+      <div class="category-card" data-filter="PreOrder">🛒<div style="margin-top:8px;font-weight:700">Pre-Order</div><div class="muted" style="font-size:12px">Upcoming</div></div>
+    </div>
+  </div>
+
+  <!-- promo -->
+  <div class="promo" id="promo">
+    <div>🎉 COMEBACK SALE — Diskon 20% untuk item terpilih + free gift untuk minimal pembelian</div>
+    <div style="font-weight:800;color:var(--rose)">Kode: KPOPLOVE20</div>
+  </div>
+
+  <!-- shop toolbar & grid -->
+  <div class="container" id="shop">
+    <div class="toolbar">
+      <div style="font-weight:900">Produk Terbaru</div>
+      <div class="filters">
+        <select id="groupFilter" class="filter-select">
+          <option value="">Semua Grup</option>
+          <option value="IVE">IVE</option>
+          <option value="NewJeans">NewJeans</option>
+          <option value="SEVENTEEN">SEVENTEEN</option>
+          <option value="BLACKPINK">BLACKPINK</option>
+          <option value="NCT">NCT</option>
+        </select>
+
+        <select id="typeFilter" class="filter-select">
+          <option value="">Semua Jenis</option>
+          <option value="Album">Album</option>
+          <option value="Photocard">Photocard</option>
+          <option value="Lightstick">Lightstick</option>
+          <option value="Merch">Merch</option>
+          <option value="Bundle">Bundle</option>
+        </select>
+
+        <select id="sortFilter" class="filter-select">
+          <option value="">Urutkan</option>
+          <option value="price-asc">Harga: Termurah</option>
+          <option value="price-desc">Harga: Termahal</option>
+        </select>
+
+        <button class="btn-ghost" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid" aria-live="polite"></div>
+  </div>
+
+  <!-- testimonials -->
+  <div class="container" style="margin-top:20px">
+    <h3 class="section-title">Testimoni Penggemar</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:12px">
+      <div style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">“Barangnya aman banget, album sampai tanpa penyok!” — <strong>@seventeenarmy</strong></div>
+      <div style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">“Photocard bias aku asli dan super mulus!” — <strong>@newbie</strong></div>
+      <div style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">“Lightsticknya nyala dan lucu warna pinknya!” — <strong>@blink89</strong></div>
+    </div>
+  </div>
+
+  <!-- blog -->
+  <div class="container" style="margin-top:22px">
+    <h3 class="section-title">Blog & Tips Koleksi</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:12px">
+      <article style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">
+        <h4 style="margin:0 0 8px; font-weight:700">Cara Bedakan Merch Ori dan KW</h4>
+        <p class="muted" style="margin:0">Panduan singkat untuk kolektor pemula.</p>
+      </article>
+      <article style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">
+        <h4 style="margin:0 0 8px; font-weight:700">Tips Dekor Binder Photocard Aesthetic</h4>
+        <p class="muted" style="margin:0">DIY cepat & aesthetic.</p>
+      </article>
+      <article style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">
+        <h4 style="margin:0 0 8px; font-weight:700">Update Comeback Mingguan</h4>
+        <p class="muted" style="margin:0">Jangan ketinggalan comeback favoritmu.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- about & contact -->
+  <div class="container" style="margin-top:22px; margin-bottom:18px">
+    <div style="display:grid; grid-template-columns:1fr 320px; gap:20px; align-items:start">
+      <div style="background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">
+        <h3 style="margin-top:0; font-family:'Playfair Display'; color:#8d2f61">Tentang Kami</h3>
+        <p class="muted">Kami hadir untuk menemani para penggemar K-Pop mendapatkan album original, merch resmi, dan koleksi favorit dengan harga terjangkau dan pelayanan terpercaya di Indonesia.</p>
+        <ul class="muted" style="margin-top:8px">
+          <li>Kepercayaan & kualitas original</li>
+          <li>Pengiriman aman & cepat</li>
+          <li>Customer service ramah</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,183,213,0.08)">
+        <h4 style="margin:0 0 8px">Kontak</h4>
+        <p class="muted" style="margin:0 0 8px">Email: <strong>admin@kpopshop.id</strong></p>
+        <p class="muted" style="margin:0 0 8px">WhatsApp: <strong>0812-XXXX-XXXX</strong></p>
+        <p class="muted">Follow: Instagram • TikTok • Shopee • Twitter/X</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer>
+    © 2025 KpopShop • Demo Prototype — gunakan aset berlisensi untuk publikasi komersial
+  </footer>
+
+  <!-- floating social icons -->
+  <div class="social-fixed" aria-hidden="true">
+    <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+    <a href="#" title="Shopee"><i class="fa-solid fa-bag-shopping"></i></a>
+    <a href="#" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+
+  <!-- floating cart bubble -->
+  <div class="cart-bubble" id="cartBubble" title="Buka Keranjang">
+    <div class="count" id="bubbleCount">0</div>
+    <i class="fa fa-shopping-cart" style="font-size:20px"></i>
+  </div>
+
+  <!-- cart drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-weight:900">Keranjangmu</div>
+      <button class="icon-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartList" style="margin-top:12px; overflow:auto; max-height:62vh; padding-right:6px"></div>
+    <div class="cart-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div class="muted">Subtotal</div>
+        <div id="cartSubtotal" style="font-weight:900">Rp 0</div>
+      </div>
+      <button class="btn-primary" style="margin-top:12px" onclick="checkout()">Checkout</button>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center"><button class="btn-ghost" onclick="clearCart()">Kosongkan</button></div>
+    </div>
+  </div>
+
+  <!-- modal root -->
+  <div id="modalRoot"></div>
+
+  <script>
+    /* -------------- DATA 8 PRODUCTS (KEPT ALL) -------------- */
+    const PRODUCTS = [
+      { id:1, title:"IVE – Album Limited Ver.", group:"IVE", type:"Album", price:289000, stock:"Ready Stock", rating:5,
+        images:["https://tse3.mm.bing.net/th/id/OIP.aEMQfANplKAUZTu7JuPGIgHaHa?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=194&h=194&c=7&o=7&rm=3","https://tse4.mm.bing.net/th/id/OIP.bUxLfWaBp-n-bC590Tz9-gHaG4?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=194&h=180&c=7&o=7&rm=3"], desc:"Album Limited Edition termasuk photobook, poster, and random photocard." },
+      { id:2, title:"NewJeans – Album Ver. B", group:"NewJeans", type:"Album", price:315000, stock:"Pre-Order", rating:4,
+        images:["https://th.bing.com/th/id/OIP.pHuqv4MogZ69kfRePCTMcgHaHa?w=193&h=193&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1","data:image/webp;base64,UklGRnwrAABXRUJQVlA4IHArAADwfQCdASq6AMUAPo04lkglI6IhNPrcAKARiWZEeFAA1/PplQWYfWWa/196DhxOmssOyh/zPWZ/Zt3B5rvNd9Mv9d9ETqjfQg6Yf+/ZMfJJ4P/ofBXxf+yv3j9yP777j2LfrE1F/l/31/ef3L2tfyn7D+Nfx8/zPUC/Lf6R/wPTF+t7UnZ/9B/3fUI9lfr3/M/w3qQfOf9D0M+xX/W/w3wA/zX+qf8L1S/4X/h8YT7b/sf2u+AH+Uf27/kf5L+5fuf9OH9t/6/9B+XPtZ+lv/N/nf9Z8gv8y/s3/U/w35UfOJ/2/bv+2f/p9zr9X//StpYcu0x+Q/8qRprQBXUn4WyZGhikppg+lFpy3c5MtlmEKQiq+70weIQCp80P28L7OQLd6jdXp3vLQ55+/5rie+TPDf7RSu6RCm0Rr5W/MRhboG329tPA0EoYK/qL8t4AaN6Jaq6kw9AOyxTFkP8736eCi1xmnk6TnMhiCe+E3DcPgcXOUFVEwxXId4IX6jPocEXPHTuAFzAMWMGNKhN7ztVD/bpAObavcunPQMzcw4Z8JR34kYch1xRMjBhtoNtJqI0u8ymgCCAOkj3TQlPeCc3bdNx9lULKbS5NeXAf/taTF0BMz+GqBeBZX3rIb1tUN7IbUChjho6elNu8Z/FezA1wAdjK2OwWZc3N9OWuwVGaTX20X7f9ubbrxJewwtFCEVg2EUzJ8NgetZoY45OIdqB2qW5QF6X6pIOhgrAuwYB5am1F0Oz6NLSPzxyUMKr7G7qyIixNz91V453QLpIWHJv3+tVVwI5vnVhoqYP5qObXeqVF/uRS7PlG3tlKgGZTA0ShPn3RflQf0V79aKkqBp/9ptpC9ob/Vme+Y3xkf5OT16ZPyOCeZnGoeZaBKTeKbm+pewJuNLHT6fwAYhXxP6Xh3npmwmq6bXXR9pvCCVZo+Jz8a4aXZsTzsHtCQMzcUQsOwBa5C2s/QJhr0"], desc:"Versi B, pre-order akan dikirim saat rilis." },
+      { id:3, title:"SEVENTEEN – Official Lightstick", group:"SEVENTEEN", type:"Lightstick", price:550000, stock:"Ready Stock", rating:5,
+        images:["https://th.bing.com/th/id/OIP.ouIH0vtbMNWaUJHMjQvI8wAAAA?w=181&h=181&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1","https://tse3.mm.bing.net/th/id/OIP.BwLl8vJNgpQkOiPVTIi29gHaI4?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=194&h=233&c=7&o=7&rm=3"], desc:"Lightstick official, LED glow, baterai AA." },
+      { id:4, title:"BLACKPINK – Lightstick Limited", group:"BLACKPINK", type:"Lightstick", price:690000, stock:"Limited", rating:5,
+        images:["https://th.bing.com/th/id/OIP.LxNZO9QZacDSUQaL01XLOgHaHa?w=198&h=198&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1","https://th.bing.com/th/id/OIP.ek1XK2T8jz3MNupeT7GJfwHaHa?w=149&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1"], desc:"Edisi khusus, stok terbatas." },
+      { id:5, title:"NCT – Album Ver. A", group:"NCT", type:"Album", price:199000, stock:"Ready Stock", rating:4,
+        images:["https://th.bing.com/th/id/OIP.uE3OLw4PoyjsniWFRieKowHaHa?w=170&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1"], desc:"Album standar, photobook + poster." },
+      { id:6, title:"Random Photocard Pack (10 pcs)", group:"NewJeans", type:"Photocard", price:69000, stock:"Ready Stock", rating:4,
+        images:["https://th.bing.com/th/id/OIP.lVwHUFDR5n44o2YltkAzxgHaI4?w=155&h=185&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1"], desc:"Random photocard 10 pcs — peluang dapat biasmu!" },
+      { id:7, title:"Merch Hoodie Official", group:"BLACKPINK", type:"Merch", price:399000, stock:"Pre-Order", rating:5,
+        images:["https://th.bing.com/th/id/OIP.ZD1awniIir3YSBv9OQzG9wHaHa?w=185&h=185&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1"], desc:"Hoodie official, bahan tebal dan nyaman." },
+      { id:8, title:"Bundle Set: Album + Sign", group:"BLACKPINK", type:"Bundle", price:799000, stock:"Limited", rating:5,
+        images:["https://th.bing.com/th/id/OIP.pBH5l5WHvjweF4nFAuS7lAHaHa?w=180&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1"], desc:"Set kolektor: album + lightstick + bonus photocard." }
+    ];
+
+    /* ----------------- helpers ----------------- */
+    const money = n => 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+
+    /* ----------------- render products ----------------- */
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts(list=PRODUCTS){
+      productGrid.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('div');
+        el.className = 'product-card';
+        el.style.position = 'relative';
+        el.innerHTML = `
+          <button class="quick-view" onclick="openQuickView(${p.id})" title="Quick view"><i class="fa fa-eye"></i></button>
+          <div class="product-media"><img src="${p.images[0]}" alt="${p.title}"></div>
+          <div class="product-body">
+            <div class="badge">${p.stock}</div>
+            <div class="product-title">${p.title}</div>
+            <div class="product-meta">${p.group} • ${p.type}</div>
+            <div class="price">${money(p.price)}</div>
+            <div class="rating">${'★'.repeat(p.rating)}</div>
+            <div class="actions">
+              <button class="add-btn" onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+              <button class="wish-btn" onclick="toggleWishlist(event, ${p.id})" title="Wishlist"><i class="fa fa-heart"></i></button>
+            </div>
+          </div>
+        `;
+        productGrid.appendChild(el);
+      });
+    }
+    renderProducts();
+
+    /* ----------------- filters & search ----------------- */
+    const groupFilter = document.getElementById('groupFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    const globalSearch = document.getElementById('globalSearch');
+
+    [groupFilter, typeFilter, sortFilter].forEach(el => el.addEventListener('change', applyFilters));
+    globalSearch.addEventListener('input', applyFilters);
+
+    function applyFilters(){
+      const g = groupFilter.value;
+      const t = typeFilter.value;
+      const s = sortFilter.value;
+      const q = globalSearch.value.trim().toLowerCase();
+
+      let res = PRODUCTS.filter(p=>{
+        if(g && p.group !== g) return false;
+        if(t && p.type !== t) return false;
+        if(q && !(p.title.toLowerCase().includes(q) || p.group.toLowerCase().includes(q) || p.type.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if(s === 'price-asc') res.sort((a,b)=>a.price-b.price);
+      if(s === 'price-desc') res.sort((a,b)=>b.price-a.price);
+      renderProducts(res);
+    }
+    function resetFilters(){ groupFilter.value=''; typeFilter.value=''; sortFilter.value=''; globalSearch.value=''; renderProducts(PRODUCTS); }
+
+    // category-card click filters
+    document.querySelectorAll('.category-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const f = card.getAttribute('data-filter');
+        if(f === 'PreOrder'){ typeFilter.value=''; groupFilter.value=''; renderProducts(PRODUCTS.filter(p=>p.stock.toLowerCase().includes('pre'))); }
+        else{ typeFilter.value = f === 'Album' || f==='Lightstick' || f==='Photocard' || f==='Merch' || f==='Bundle' ? f : ''; applyFilters(); }
+        window.scrollTo({top: document.getElementById('shop').offsetTop - 80, behavior:'smooth'});
+      });
+    });
+
+    /* ----------------- wishlist (localStorage) ----------------- */
+    function toggleWishlist(e,id){
+      e.stopPropagation();
+      let w = JSON.parse(localStorage.getItem('kp_wishlist')||'[]');
+      if(w.includes(id)){ w = w.filter(x=>x!==id); alert('Dihapus dari wishlist'); } else { w.push(id); alert('Ditambahkan ke wishlist'); }
+      localStorage.setItem('kp_wishlist', JSON.stringify(w));
+    }
+
+    /* ----------------- quick view modal ----------------- */
+    const modalRoot = document.getElementById('modalRoot');
+    function openQuickView(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" id="modalBackdrop">
+          <div class="modal" role="dialog" aria-modal="true">
+            <div class="gallery">
+              <img id="modalMain" src="${p.images[0]}" alt="${p.title}">
+              <div class="thumbs" id="thumbs">${p.images.map((img,idx)=>`<img src="${img}" onclick="selectThumb(this)" class="${idx===0?'active':''}">`).join('')}</div>
+            </div>
+            <div class="details">
+              <h2>${p.title}</h2>
+              <div class="muted">${p.group} • ${p.type} • <span class="badge">${p.stock}</span></div>
+              <p class="muted" style="margin-top:10px">${p.desc}</p>
+              <div style="margin-top:10px;font-weight:900">${money(p.price)}</div>
+              <div style="margin-top:12px" id="variants">
+                <span class="variant active">Version A</span>
+                <span class="variant">Version B</span>
+                <span class="variant">Random</span>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn-primary" onclick="addToCart(${p.id}); closeModal()">Beli Sekarang</button>
+                <button class="btn-ghost" onclick="closeModal()">Tutup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').addEventListener('click', (e)=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+    }
+    function selectThumb(imgEl){
+      document.getElementById('modalMain').src = imgEl.src;
+      document.querySelectorAll('#thumbs img').forEach(i=>i.classList.remove('active'));
+      imgEl.classList.add('active');
+    }
+    function closeModal(){ modalRoot.innerHTML=''; }
+
+    /* ----------------- cart (simple local) ----------------- */
+    let cart = JSON.parse(localStorage.getItem('kp_cart')||'[]');
+    const cartBubble = document.getElementById('cartBubble');
+    const bubbleCount = document.getElementById('bubbleCount');
+    const cartList = document.getElementById('cartList');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartDrawer = document.getElementById('cartDrawer');
+
+    function saveCart(){ localStorage.setItem('kp_cart', JSON.stringify(cart)); updateCartUI(); }
+    function updateCartUI(){
+      const qty = cart.reduce((s,i)=>s+i.qty,0);
+      bubbleCount.innerText = qty;
+      cartList.innerHTML = '';
+      if(cart.length === 0){ cartList.innerHTML = '<div style="padding:12px;color:var(--muted)">Keranjang kosong</div>'; cartSubtotal.innerText = money(0); return; }
+      let sum = 0;
+      cart.forEach(item=>{
+        sum += item.price * item.qty;
+        const node = document.createElement('div');
+        node.className = 'cart-item';
+        node.innerHTML = `<img src="${item.image}" alt="${item.title}"><div style="flex:1"><div style="font-weight:700">${item.title}</div><div class="muted">${item.group}</div><div style="margin-top:6px;display:flex;gap:8px;align-items:center"><button class="btn-ghost" onclick="changeQty(${item.id}, -1)">−</button><div style="min-width:26px;text-align:center">${item.qty}</div><button class="btn-ghost" onclick="changeQty(${item.id}, 1)">+</button></div></div><div style="text-align:right"><div style="font-weight:800">${money(item.price*item.qty)}</div><div><button class="btn-ghost" onclick="removeFromCart(${item.id})">Hapus</button></div></div>`;
+        cartList.appendChild(node);
+      });
+      cartSubtotal.innerText = money(sum);
+    }
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      const found = cart.find(i=>i.id===id);
+      if(found) found.qty += 1; else cart.push({ id:p.id, title:p.title, price:p.price, image:p.images[0], group:p.group, qty:1 });
+      saveCart(); openCart(); alert(p.title + ' ditambahkan ke keranjang');
+    }
+    function changeQty(id,delta){ const it = cart.find(i=>i.id===id); if(!it) return; it.qty += delta; if(it.qty<=0) cart = cart.filter(i=>i.id!==id); saveCart(); }
+    function removeFromCart(id){ cart = cart.filter(i=>i.id!==id); saveCart(); }
+    function clearCart(){ cart = []; saveCart(); }
+    function openCart(){ cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+    function toggleCart(){ if(cartDrawer.classList.contains('open')) closeCart(); else openCart(); }
+    cartBubble.addEventListener('click', toggleCart);
+
+    function checkout(){
+      if(cart.length === 0){ alert('Keranjang kosong'); return; }
+      const items = cart.map(i=>`${i.title} x${i.qty} = ${money(i.qty*i.price)}`).join('\\n');
+      if(confirm('Konfirmasi pesanan:\\n\\n' + items + '\\n\\nTotal: ' + money(cart.reduce((s,i)=>s+i.qty*i.price,0)))){
+        alert('Pesanan dibuat (demo). Terima kasih!'); cart = []; saveCart(); closeCart();
+      }
+    }
+    (function(){ updateCartUI(); })();
+
+    /* ----------------- sparkle spawn ----------------- */
+    function spawnSparkles(count=16){
+      const root = document.getElementById('sparkles');
+      for(let i=0;i<count;i++){
+        const s = document.createElement('div'); s.className='sparkle';
+        const left = Math.random()*100; const top = 105 + Math.random()*30;
+        s.style.left = left + 'vw';
+        s.style.top = top + 'vh';
+        s.style.opacity = (0.4 + Math.random()*0.8).toFixed(2);
+        const dur = (8 + Math.random()*16).toFixed(2);
+        s.style.animationDuration = dur + 's';
+        s.style.transform = `translateY(0) scale(${0.6 + Math.random()*0.8})`;
+        root.appendChild(s);
+        setTimeout(()=>s.remove(), (parseFloat(dur)*1000)+2000);
+      }
+    }
+    setInterval(()=>spawnSparkles(12), 3000);
+    spawnSparkles(20);
+
+    /* ----------------- custom cursor logic ----------------- */
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e=>{ cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+    // enlarge cursor on interactive elements
+    const interactiveSelectors = ['button','a','.add-btn','.wish-btn','.quick-view','.icon-btn','.category-card','.variant','.product-card'];
+    interactiveSelectors.forEach(sel=>{
+      document.addEventListener('mouseover', (ev)=>{ if(ev.target.closest(sel)) cursor.classList.add('big'); }, true);
+      document.addEventListener('mouseout', (ev)=>{ if(ev.target.closest(sel)) cursor.classList.remove('big'); }, true);
+    });
+    document.addEventListener('mousedown', ()=>{ cursor.style.transform = 'translate(-50%,-50%) scale(0.9)'; });
+    document.addEventListener('mouseup', ()=>{ cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+
+    /* -------------- small helpers -------------- */
+    document.getElementById('searchBtn').addEventListener('click', applyFilters);
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeCart(); } });
+
+  </script>
+</body>
+</html>
